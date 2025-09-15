@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= anime.title %> - Details</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <h1><%= anime.title %></h1>
+            
+            <nav>
+                <a href="/anime" class="btn btn-secondary">← Back to Watchlist</a>
+                <a href="/anime/<%= anime._id %>/edit" class="btn">Edit This Anime</a>
+            </nav>
+            
+            <div class="anime-details">
+                <p><strong>Status:</strong> 
+                    <span class="status-<%= anime.status %>"><%= anime.status.replace('-', ' ') %></span>
+                </p>
+                
+                <% if (anime.genre && anime.genre.length > 0) { %>
+                    <p><strong>Genre:</strong> <%= anime.genre.join(', ') %></p>
+                <% } %>
+                
+                <% if (anime.episodes) { %>
+                    <p><strong>Episodes:</strong> <%= anime.episodes %></p>
+                <% } %>
+                
+                <% if (anime.rating) { %>
+                    <p><strong>My Rating:</strong> <%= anime.rating %>/10 ⭐</p>
+                <% } else { %>
+                    <p><strong>My Rating:</strong> Not rated yet</p>
+                <% } %>
+                
+                <% if (anime.review) { %>
+                    <div style="margin: 20px 0;">
+                        <strong>My Review:</strong>
+                        <div style="border: 1px solid #dee2e6; padding: 15px; background: #f8f9fa; border-radius: 5px; margin-top: 10px;">
+                            <%= anime.review %>
+                        </div>
+                    </div>
+                <% } else { %>
+                    <p><em>No review written yet. <a href="/anime/<%= anime._id %>/edit">Add a review?</a></em></p>
+                <% } %>
+                
+                <p><strong>Added to list:</strong> <%= anime.createdAt.toDateString() %></p>
+                
+                <% if (anime.updatedAt && anime.updatedAt.getTime() !== anime.createdAt.getTime()) { %>
+                    <p><strong>Last updated:</strong> <%= anime.updatedAt.toDateString() %></p>
+                <% } %>
+            </div>
+            
+            <div class="actions" style="margin-top: 30px; justify-content: center;">
+                <a href="/anime/<%= anime._id %>/edit" class="btn">Edit Details</a>
+                <form action="/anime/<%= anime._id %>?_method=DELETE" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this anime from your watchlist?')">
+                        Delete from Watchlist
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

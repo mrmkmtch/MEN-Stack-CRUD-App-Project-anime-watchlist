@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit <%= anime.title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <h1>Edit: <%= anime.title %></h1>
+            
+            <nav>
+                <a href="/anime/<%= anime._id %>" class="btn btn-secondary">← Back to Details</a>
+                <a href="/anime" class="btn btn-secondary">Back to Watchlist</a>
+            </nav>
+            
+            <form action="/anime/<%= anime._id %>?_method=PUT" method="POST">
+                <div class="form-group">
+                    <label for="title">Anime Title:</label>
+                    <input type="text" id="title" name="title" value="<%= anime.title %>" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="genre">Genre:</label>
+                    <input type="text" id="genre" name="genre" value="<%= anime.genre ? anime.genre.join(', ') : '' %>" placeholder="Action, Drama, etc.">
+                    <small>Separate multiple genres with commas</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="episodes">Number of Episodes:</label>
+                    <input type="number" id="episodes" name="episodes" min="1" value="<%= anime.episodes || '' %>">
+                </div>
+                
+                <div class="form-group">
+                    <label for="status">Status:</label>
+                    <select id="status" name="status">
+                        <option value="want-to-watch" <%= anime.status === 'want-to-watch' ? 'selected' : '' %>>Want to Watch</option>
+                        <option value="watching" <%= anime.status === 'watching' ? 'selected' : '' %>>Currently Watching</option>
+                        <option value="completed" <%= anime.status === 'completed' ? 'selected' : '' %>>Completed</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rating">My Rating (1-10):</label>
+                    <input type="number" id="rating" name="rating" min="1" max="10" value="<%= anime.rating || '' %>" placeholder="Rate 1-10">
+                </div>
+                
+                <div class="form-group">
+                    <label for="review">My Review:</label>
+                    <textarea id="review" name="review" rows="4" maxlength="500" placeholder="Write your thoughts about this anime..."><%= anime.review || '' %></textarea>
+                    <small>Maximum 500 characters</small>
+                </div>
+                
+                <button type="submit" class="btn">Update Anime</button>
+                <a href="/anime/<%= anime._id %>" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

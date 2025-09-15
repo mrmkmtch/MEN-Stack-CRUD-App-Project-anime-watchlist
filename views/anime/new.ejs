@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Anime</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <h1>Add New Anime to Watchlist</h1>
+
+            <nav>
+                <a href="/anime" class="btn btn-secondary">← Back to Watchlist</a>
+            </nav>
+            
+            <% if (typeof error !== 'undefined') { %>
+                <div class="error"><%= error %></div>
+            <% } %>
+
+            <form action="/anime" method="POST">
+                <div class="form-group">
+                    <label for="title">Anime Title:</label>
+                    <input type="text" id="title" name="title" required placeholder="e.g., Attack on Titan">
+                </div>
+
+                <div class="form-group">
+                    <label for="genre">Genre:</label>
+                    <input type="text" id="genre" name="genre" placeholder="e.g., Action, Drama (separate with commas)">
+                    <small>Separate multiple genres with commas</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="episodes">Number of Episodes:</label>
+                    <input type="number" id="episodes" name="episodes" min="1" placeholder="e.g., 24">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status:</label>
+                    <select name="status" id="status">
+                        <option value="want-to-watch">Want to Watch</option>
+                        <option value="watching">Currently Watching</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn">Add to Watchlist</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

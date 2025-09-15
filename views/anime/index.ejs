@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Watchlist - Anime Tracker</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <h1><%= username %>'s Anime Watchlist</h1>
+
+            <nav>
+                <div>
+                    <a href="/anime/new" class="btn">Add New Anime</a>
+                </div>
+                <form action="/auth/logout" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-secondary">Logout</button>
+                </form>
+            </nav>
+
+            <h2>My Anime Collection (<%= anime.length %> total)</h2>
+            
+            <% if (anime.length === 0) { %>
+                <div class="empty-state">
+                    <h3>You haven't added any anime yet!</h3>
+                    <a href="/anime/new" class="btn">Add your first anime</a>
+                </div>
+            <% } else { %>
+                <div class="filter-buttons">
+                    <button onclick="filterAnime('all')" class="active">All</button>
+                    <button onclick="filterAnime('want-to-watch')">Want to Watch</button>
+                    <button onclick="filterAnime('watching')">Currently Watching</button>
+                    <button onclick="filterAnime('completed')">Completed</button>
+                </div>
+                
+                <div class="anime-grid" id="anime-list">
+                    <% anime.forEach(function(item) { %>
+                        <div class="anime-card" data-status="<%= item.status %>">
+                            <h3><a href="/anime/<%= item._id %>"><%= item.title %></a></h3>
+                            
+                            <p><strong>Status:</strong>
+                                <span class="status-<%= item.status %>"><%= item.status.replace('-', ' ') %></span>
+                            </p>
+
+                            <% if (item.episodes) { %>
+                                <p><strong>Episodes:</strong> <%= item.episodes %></p>
+                            <% } %>
+
+                            <% if (item.genre && item.genre.length > 0) { %>
+                                <p><strong>Genre:</strong> <%= item.genre.join(', ') %></p>
+                            <% } %>
+
+                            <% if (item.rating) { %>
+                                <p><strong>Rating:</strong> <%= item.rating %>/10 ⭐</p>
+                            <% } %>
+
+                            <div class="actions">
+                                <a href="/anime/<%= item._id %>" class="btn btn-secondary">View Details</a>
+                                <a href="/anime/<%= item._id %>/edit" class="btn">Edit</a>
+                                <form action="/anime/<%= item._id %>?_method=DELETE" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this anime?')">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <script>
+        function filterAnime(status) {
+            const cards = document.querySelectorAll('.anime-card');
+            const buttons = document.querySelectorAll('.filter-buttons button');
+            
+           
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+           
+            cards.forEach(card => {
+                if (status === 'all' || card.dataset.status === status) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
