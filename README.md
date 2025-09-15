@@ -15,7 +15,7 @@ This anime tracking application allows users to maintain a personal watchlist of
 
 **Live App:** [Your deployed app URL will go here]
 
-**Planning Materials:** [Link to your planning docs if you have any]
+**Planning Materials:** https://trello.com/b/ljsRPlQl/my-trello-board
 
 ## Technologies Used
 
